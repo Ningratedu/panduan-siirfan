@@ -11,7 +11,9 @@
 html,body{height:100%;margin:0}
 body{background:#0b2f4a;color:var(--ink);font:16px/1.45 RHT,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #stage{display:grid;place-items:center;overflow:hidden;padding:14px 10px 4px}
-#shift{transition:transform .6s ease}
+#shift{transition:transform .6s ease;position:relative}
+#shift.satu{box-shadow:2px 0 0 #e8eef2,3px 0 0 #8fa3b0,5px 0 0 #dce5ea,6px 0 0 #7d93a2,8px 0 0 #cfdae1,9px 3px 12px rgba(0,0,0,.45)}
+#shift.satu::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26px;z-index:20;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.14) 22%,rgba(255,255,255,.28) 45%,rgba(0,0,0,.07) 68%,transparent)}
 .page{background:#fff;overflow:hidden}
 .in{container-type:size;position:absolute;inset:0;overflow:hidden}
 .page.blue{background:var(--awan)}.page.blue .in{color:#fff}
@@ -94,7 +96,7 @@ dialog li button{display:flex;justify-content:space-between;width:100%;min-heigh
 .day h3{font-size:5.8cqw;margin-bottom:.4cqw}.day p{font-size:4cqw;margin-bottom:5cqw}
 #p14 .fun{margin-bottom:3.4cqw}#p14 .note{padding:2.6cqw 4cqw}.fun .man{background:var(--mark);color:var(--ink)}
 @media(max-width:480px){#fs{display:none}nav{gap:6px}nav button{padding:0 11px}}
-nav button[hidden]{display:none}nav{flex-wrap:wrap}#video{width:min(900px,94vw)}#yt{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;border:0;background:#000}#vfull{min-height:40px;padding:0 14px}#vtutup{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:16px}#vidh{padding-right:44px}nav{gap:5px;padding:4px 6px 8px}nav button{min-width:34px;height:34px;padding:0 9px;font-size:12.5px;border-radius:8px}nav output{min-width:64px;font-size:12.5px}@media(max-width:480px){nav{gap:4px}nav button{padding:0 8px}}@media(max-width:600px){nav::after{content:"";order:1;flex-basis:100%}#vid{order:2}}
+nav button[hidden]{display:none}nav{flex-wrap:wrap}#video{width:min(900px,94vw)}#yt{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;border:0;background:#000}#vfull{min-height:40px;padding:0 14px}#vtutup{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:16px}#vidh{padding-right:44px}nav{gap:5px;padding:4px 6px 8px}nav button{min-width:34px;height:34px;padding:0 9px;font-size:12.5px;border-radius:8px}nav output{min-width:64px;font-size:12.5px}@media(max-width:480px){nav{gap:4px}nav button{padding:0 8px}}@media(max-width:600px){nav::after{content:"";order:1;flex-basis:100%}#mode,#vid,#pdf{order:2}}
 #info{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:9;margin:0;max-width:88vw;padding:10px 16px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.35)}
 </style></head><body>
 <main id="stage"><div id="shift"><div id="book">
@@ -139,7 +141,7 @@ nav button[hidden]{display:none}nav{flex-wrap:wrap}#video{width:min(900px,94vw)}
 <section class="page " id="p31"><div class="in"><div class="deco" aria-hidden="true"><svg class="aw" viewBox="0 12 130 74" style="left:56cqw;top:112cqw;width:60cqw"><g class="m0"><circle cx="22" cy="62" r="20.0"/><circle cx="48" cy="42" r="28.0"/><circle cx="82" cy="50" r="25.0"/><circle cx="110" cy="66" r="17.0"/><rect x="22.0" y="52.0" width="88.0" height="30.0" rx="15.0"/></g><g class="m1"><circle cx="22" cy="62" r="15.4"/><circle cx="48" cy="42" r="23.4"/><circle cx="82" cy="50" r="20.4"/><circle cx="110" cy="66" r="12.4"/><rect x="23.8" y="53.4" width="84.3" height="24.0" rx="12.0"/></g><g class="m2"><circle cx="22" cy="62" r="10.8"/><circle cx="48" cy="42" r="18.8"/><circle cx="82" cy="50" r="15.8"/><circle cx="110" cy="66" r="7.8"/><rect x="25.7" y="54.8" width="80.6" height="18.0" rx="9.0"/></g><g class="m3"><circle cx="22" cy="62" r="6.2"/><circle cx="48" cy="42" r="14.2"/><circle cx="82" cy="50" r="11.2"/><circle cx="110" cy="66" r="3.2"/><rect x="27.5" y="56.1" width="77.0" height="12.1" rx="6.0"/></g><g class="m4"><circle cx="22" cy="62" r="1.6"/><circle cx="48" cy="42" r="9.6"/><circle cx="82" cy="50" r="6.6"/><rect x="29.4" y="57.5" width="73.3" height="6.1" rx="3.0"/></g></svg></div><header><span class="logo" role="img" aria-label="Rumah Ningrat"></span><span>31</span></header><h2>Sekarang giliran kamu</h2><p>Praktik langsung pakai akun latihan dari trainer.</p><ul class="chk"><li>Login dan temukan target booking kamu</li><li>Cari satu promo di Berita &amp; Info</li><li>Input satu konsumen dengan status Janji Ceklok</li><li>Mulai rekam audio, jeda, lalu batalkan</li><li>Buka siteplan 3D dan cari satu blok tersedia</li><li>Buat simulasi KPR dengan tenor 10 tahun</li></ul></div></section>
 <section class="page blue cover end" id="p32"><div class="in"><div class="deco" aria-hidden="true"><i class="sun" style="left:62cqw;top:9cqw;width:30cqw;height:30cqw"></i><svg class="aw" viewBox="0 12 130 74" style="left:-14cqw;top:14cqw;width:50cqw"><g class="m0"><circle cx="22" cy="62" r="20.0"/><circle cx="48" cy="42" r="28.0"/><circle cx="82" cy="50" r="25.0"/><circle cx="110" cy="66" r="17.0"/><rect x="22.0" y="52.0" width="88.0" height="30.0" rx="15.0"/></g><g class="m1"><circle cx="22" cy="62" r="15.4"/><circle cx="48" cy="42" r="23.4"/><circle cx="82" cy="50" r="20.4"/><circle cx="110" cy="66" r="12.4"/><rect x="23.8" y="53.4" width="84.3" height="24.0" rx="12.0"/></g><g class="m2"><circle cx="22" cy="62" r="10.8"/><circle cx="48" cy="42" r="18.8"/><circle cx="82" cy="50" r="15.8"/><circle cx="110" cy="66" r="7.8"/><rect x="25.7" y="54.8" width="80.6" height="18.0" rx="9.0"/></g><g class="m3"><circle cx="22" cy="62" r="6.2"/><circle cx="48" cy="42" r="14.2"/><circle cx="82" cy="50" r="11.2"/><circle cx="110" cy="66" r="3.2"/><rect x="27.5" y="56.1" width="77.0" height="12.1" rx="6.0"/></g><g class="m4"><circle cx="22" cy="62" r="1.6"/><circle cx="48" cy="42" r="9.6"/><circle cx="82" cy="50" r="6.6"/><rect x="29.4" y="57.5" width="73.3" height="6.1" rx="3.0"/></g></svg><svg class="aw" viewBox="0 12 130 74" style="left:66cqw;top:18cqw;width:42cqw;transform:scaleX(-1)"><g class="m0"><circle cx="22" cy="62" r="20.0"/><circle cx="48" cy="42" r="28.0"/><circle cx="82" cy="50" r="25.0"/><circle cx="110" cy="66" r="17.0"/><rect x="22.0" y="52.0" width="88.0" height="30.0" rx="15.0"/></g><g class="m1"><circle cx="22" cy="62" r="15.4"/><circle cx="48" cy="42" r="23.4"/><circle cx="82" cy="50" r="20.4"/><circle cx="110" cy="66" r="12.4"/><rect x="23.8" y="53.4" width="84.3" height="24.0" rx="12.0"/></g><g class="m2"><circle cx="22" cy="62" r="10.8"/><circle cx="48" cy="42" r="18.8"/><circle cx="82" cy="50" r="15.8"/><circle cx="110" cy="66" r="7.8"/><rect x="25.7" y="54.8" width="80.6" height="18.0" rx="9.0"/></g><g class="m3"><circle cx="22" cy="62" r="6.2"/><circle cx="48" cy="42" r="14.2"/><circle cx="82" cy="50" r="11.2"/><circle cx="110" cy="66" r="3.2"/><rect x="27.5" y="56.1" width="77.0" height="12.1" rx="6.0"/></g><g class="m4"><circle cx="22" cy="62" r="1.6"/><circle cx="48" cy="42" r="9.6"/><circle cx="82" cy="50" r="6.6"/><rect x="29.4" y="57.5" width="73.3" height="6.1" rx="3.0"/></g></svg><svg class="roof " viewBox="0 8 100 40" preserveAspectRatio="xMidYMin slice" style="top:114cqw;height:16.5cqw"><path d="M-1 29L8.5 20L18 29Z"/><rect x="1" y="28.6" width="15" height="40"/><rect class="win" x="6.5" y="33" width="4" height="4.6"/><path d="M16 21L28.0 12L40 21Z"/><rect x="18" y="20.6" width="20" height="40"/><rect class="win" x="26.0" y="25" width="4" height="4.6"/><path d="M38 33L46.5 24L55 33Z"/><rect x="40" y="32.6" width="13" height="40"/><rect class="win" x="44.5" y="37" width="4" height="4.6"/><path d="M53 18L66.0 9L79 18Z"/><rect x="55" y="17.6" width="22" height="40"/><rect class="win" x="64.0" y="22" width="4" height="4.6"/><path d="M77 27L89.0 18L101 27Z"/><rect x="79" y="26.6" width="20" height="40"/><rect class="win" x="87.0" y="31" width="4" height="4.6"/></svg></div><header><span class="logo" role="img" aria-label="Rumah Ningrat"></span></header><h1>Kerja tercatat, evaluasi berdasarkan data</h1><p class="lead">Ada info yang tidak update, kendala, atau ide fitur? Sampaikan ke tim IT atau HR.</p></div></section>
 </div></div></main>
-<nav aria-label="Navigasi flipbook"><button id="isi" type="button">Isi</button><button id="prev" type="button" aria-label="Back, halaman sebelumnya">◀ Back</button><output id="no" aria-live="polite">1 / 32</output><button id="next" type="button" aria-label="Next, halaman berikutnya">Next ▶</button><button id="vid" type="button">Versi Video</button><button id="fs" type="button">Layar penuh</button><button id="pdf" type="button">Unduh PDF</button></nav>
+<nav aria-label="Navigasi flipbook"><button id="isi" type="button">Isi</button><button id="prev" type="button" aria-label="Back, halaman sebelumnya">◀ Back</button><output id="no" aria-live="polite">1 / 32</output><button id="next" type="button" aria-label="Next, halaman berikutnya">Next ▶</button><button id="mode" type="button" hidden>Mode Buku</button><button id="vid" type="button">Tonton Video</button><button id="fs" type="button">Layar penuh</button><button id="pdf" type="button">Unduh PDF</button></nav>
 <p id="info" role="status" hidden></p>
 <dialog id="video" aria-labelledby="vidh"><button id="vtutup" type="button" aria-label="Tutup video">✕</button><h2 id="vidh">Panduan versi video</h2><iframe id="yt" title="Video panduan SIIRFAN Sales" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p><a href="https://youtu.be/oExm5r531v0" target="_blank" rel="noopener">Buka di YouTube</a></p><button id="vfull" type="button">Layar penuh</button></dialog>
 <dialog id="toc" aria-labelledby="toch"><h2 id="toch">Daftar isi</h2><ul><li><button type="button" data-p="0">Sampul<span>1</span></button></li><li><button type="button" data-p="1">Kenapa SIIRFAN<span>2</span></button></li><li><button type="button" data-p="5">Login<span>6</span></button></li><li><button type="button" data-p="7">Halaman utama<span>8</span></button></li><li><button type="button" data-p="9">Insentif dan target<span>10</span></button></li><li><button type="button" data-p="13">Funnel<span>14</span></button></li><li><button type="button" data-p="15">Tugas dan berita<span>16</span></button></li><li><button type="button" data-p="17">Grab Customer<span>18</span></button></li><li><button type="button" data-p="19">Rekam Ceklok<span>20</span></button></li><li><button type="button" data-p="21">Tracking Canvasing<span>22</span></button></li><li><button type="button" data-p="23">Follow up<span>24</span></button></li><li><button type="button" data-p="25">Stok dan siteplan<span>26</span></button></li><li><button type="button" data-p="27">Simulasi KPR<span>28</span></button></li><li><button type="button" data-p="29">Praktik<span>30</span></button></li><li><button type="button" data-p="31">Penutup<span>32</span></button></li></ul><button id="tutup" type="button">Tutup</button></dialog>
@@ -150,24 +152,31 @@ nav button[hidden]{display:none}nav{flex-wrap:wrap}#video{width:min(900px,94vw)}
 const $=i=>document.getElementById(i),R=600/780,N=document.querySelectorAll('.page').length;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const stage=$('stage'),shift=$('shift');
-function fit(){ // lebar wadah buku: satu halaman di HP, dua halaman di layar lebar
-  const w=stage.clientWidth-20,h=stage.clientHeight-18;
-  const one=w<560&&h>w*.8;
-  shift.style.width=Math.floor(one?Math.min(w,398,h*R):Math.max(402,Math.min(w,h*R*2)))+'px';
+let dua=false; // pilihan di HP: false = 1 halaman, true = 2 halaman
+function fit(){
+  const w=stage.clientWidth-20,h=stage.clientHeight-18,hp=w<560&&h>w*.8;
+  $('mode').hidden=!hp;
+  shift.style.width=Math.floor(hp?Math.min(w,dua?w:398,h*R*(dua?2:1)):Math.max(402,Math.min(w,h*R*2)))+'px';
 }
 fit();
 const start=Math.min(N,Math.max(1,+(location.hash.match(/^#hal-(\d+)$/)||[])[1]||1))-1;
-const pf=new St.PageFlip($('book'),{width:600,height:780,size:'stretch',minWidth:200,maxWidth:1600,minHeight:200,maxHeight:2100,showCover:true,usePortrait:true,flippingTime:calm?1:850,maxShadowOpacity:.45,mobileScrollSupport:false,startPage:start});
+const pf=new St.PageFlip($('book'),{width:600,height:780,size:'stretch',minWidth:200,maxWidth:1600,minHeight:100,maxHeight:2100,showCover:true,usePortrait:true,flippingTime:calm?1:850,maxShadowOpacity:.45,mobileScrollSupport:false,startPage:start});
 pf.loadFromHTML(document.querySelectorAll('.page'));
 function show(){
   const i=pf.getCurrentPageIndex(),two=pf.getOrientation()==='landscape',last=i>=N-1;
   shift.style.transform=two&&i===0?'translateX(-25%)':two&&last?'translateX(25%)':'none';
+  shift.classList.toggle('satu',!two);
   $('no').textContent=(two&&i>0&&!last?`${i+1}-${i+2}`:i+1)+' / '+N;
   $('prev').disabled=i===0;$('next').disabled=last;
   try{history.replaceState(null,'','#hal-'+(i+1))}catch{}
 }
 pf.on('flip',show);pf.on('changeOrientation',show);
 const next=()=>pf.flipNext('bottom'),prev=()=>pf.flipPrev('bottom');
+$('mode').onclick=()=>{
+  dua=!dua;const o=pf.getSettings();o.usePortrait=!dua;o.minWidth=dua?100:200;
+  $('book').style.minWidth='200px';$('mode').textContent=dua?'Perbesar':'Mode Buku';
+  fit();pf.update();show();
+};
 $('next').onclick=next;$('prev').onclick=prev;
 addEventListener('keydown',e=>{if($('toc').open||$('video').open||e.target.closest('button')&&e.key===' ')return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
@@ -193,11 +202,17 @@ siapAudio();
 pf.on('changeState',e=>{if(e.data!=='flipping'||!bunyi)return;
   const s=ac.createBufferSource();s.buffer=bunyi;s.connect(ac.destination);s.start(0,.3)});
 // Video panduan: dimuat saat dibuka, berhenti saat ditutup
-$('vid').onclick=()=>{$('yt').src='https://www.youtube-nocookie.com/embed/oExm5r531v0?rel=0&playsinline=1';$('video').showModal()};
+$('vid').onclick=()=>{$('yt').src='https://www.youtube-nocookie.com/embed/oExm5r531v0?rel=0&playsinline=1&enablejsapi=1';$('video').showModal()};
 $('vtutup').onclick=()=>$('video').close();
 $('video').addEventListener('close',()=>$('yt').removeAttribute('src'));
 if(!$('yt').requestFullscreen)$('vfull').hidden=true;
 $('vfull').onclick=()=>$('yt').requestFullscreen().catch(()=>{});
+// Matikan subtitle pemutar (teks sudah ada di dalam video)
+const kirim=o=>$('yt').contentWindow?.postMessage(JSON.stringify(o),'https://www.youtube-nocookie.com');
+const tanpaSub=()=>['captions','cc'].forEach(m=>kirim({event:'command',func:'unloadModule',args:[m]}));
+$('yt').addEventListener('load',()=>kirim({event:'listening',id:'yt'}));
+addEventListener('message',e=>{if(e.source!==$('yt').contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}
+  if(d.event==='onReady'||d.info?.playerState===1){tanpaSub();setTimeout(tanpaSub,800)}});
 // Unduh PDF: versi file menyimpan PDF di dalam halaman, versi artifact mengambil berkas di sebelahnya
 const NAMA='Panduan-SIIRFAN-Sales.pdf',tp=$('pdf'),info=$('info'),data=$('pdfdata');let jam,simpan=null;
 function kabar(s){info.textContent=s;info.hidden=false;clearTimeout(jam);jam=setTimeout(()=>info.hidden=true,5000)}
